@@ -1,19 +1,25 @@
-﻿# Security & Configuration
+﻿# 🔐 Security & Configuration
 
 ## Do not commit secrets
-- Do not commit real API keys, connection strings, tokens, or credentials.
+
+- Never commit real API keys, DB credentials, tokens, or customer data.
 - Use `dotnet user-secrets` or environment variables.
 
-## API keys (POC)
-- API: `FraudSentinel:ApiKey` (`X-API-Key` header)
-- MCPs: `McpSecurity:ApiKey` (`X-API-Key` header)
+## POC auth (current)
 
-Development defaults exist for local POC only. Override for any shared environment.
+| Component | Config key | Header |
+|---|---|---|
+| API | `FraudSentinel:ApiKey` | `X-API-Key` |
+| MCP servers | `McpSecurity:ApiKey` | `X-API-Key` |
 
-## Production hardening checklist
-- Replace API keys with OIDC/mTLS/service-to-service identity.
-- Add rate limiting, request size limits, and WAF/reverse-proxy controls.
-- Add structured audit logs (decision + reason codes + actor/correlation ID).
-- Add OpenTelemetry traces/metrics/logs.
-- Encrypt sensitive data at rest/in transit; minimize PII.
-- Version and test rule changes before rollout.
+> Dev defaults (`dev-local-key`, `dev-mcp-key`) are for local POC only.
+
+## Recommended production controls
+
+- [ ] Replace API keys with OIDC / mTLS / workload identity
+- [ ] Per-partner credentials, scopes, rotation, revocation
+- [ ] Rate limiting + request size limits + WAF
+- [ ] Audit logs for every decision (who/what/why/correlation ID)
+- [ ] OpenTelemetry traces/metrics/logs
+- [ ] PII minimization, masking, encryption at rest/in transit
+- [ ] Rule change governance (versioning + tests + approvals)

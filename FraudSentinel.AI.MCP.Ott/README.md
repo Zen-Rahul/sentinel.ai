@@ -1,37 +1,37 @@
 ﻿# FraudSentinel.AI.MCP.Ott
 
-POC MCP server for the Ott domain.
+<p>
+  <img alt=".NET" src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-Server-0F766E?style=for-the-badge&logo=protocolsdotio&logoColor=white" />
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-Seeded_DB-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
+</p>
 
-## Add a real database (SQL Server example)
+**Partner-facing POC MCP server** for the **OTT / Streaming** domain.
 
-This MCP currently uses EF Core InMemory. To add a real DB:
+> Partners can implement this MCP in **any tech stack**. The only thing that must remain compatible is the **tool specification**: see [../docs/MCP_TOOL_SPEC.md](../docs/MCP_TOOL_SPEC.md).
 
-1. Add packages:
-   ``powershell
-   dotnet add .\FraudSentinel.AI.MCP.Ott\FraudSentinel.AI.MCP.Ott.csproj package Microsoft.EntityFrameworkCore.SqlServer --version 10.0.16
-   dotnet add .\FraudSentinel.AI.MCP.Ott\FraudSentinel.AI.MCP.Ott.csproj package Microsoft.EntityFrameworkCore.Design --version 10.0.16
-   ``
+## Quick info
 
-2. Add connection string (appsettings/user-secrets):
-   ``json
-   "ConnectionStrings": { "FraudDb": "Server=.;Database=FraudSentinelOttDb;Trusted_Connection=True;TrustServerCertificate=True;" }
-   ``
+| Item | Value |
+|---|---|
+| MCP endpoint | https://localhost:7191/mcp |
+| Health | https://localhost:7191/health |
+| SQLite DB | $(System.Collections.Hashtable.Db) |
+| Seed data | acct-1001 (suspicious), acct-1002 (normal) |
+| Auth header | X-API-Key (McpSecurity:ApiKey) |
 
-3. Update Program.cs DB registration:
-   ``csharp
-   builder.Services.AddDbContextFactory<FraudDbContext>(options =>
-   {
-       var cs = builder.Configuration.GetConnectionString("FraudDb");
-       options.UseSqlServer(cs);
-   });
-   ``
+## Tools
 
-4. Create/apply migration:
-   ``powershell
-   dotnet ef migrations add InitialCreate --project .\FraudSentinel.AI.MCP.Ott\FraudSentinel.AI.MCP.Ott.csproj --startup-project .\FraudSentinel.AI.MCP.Ott\FraudSentinel.AI.MCP.Ott.csproj
-   dotnet ef database update --project .\FraudSentinel.AI.MCP.Ott\FraudSentinel.AI.MCP.Ott.csproj --startup-project .\FraudSentinel.AI.MCP.Ott\FraudSentinel.AI.MCP.Ott.csproj
-   ``
+`get_account_stream_snapshot`, `get_recent_login_signals`, `assess_ott_activity`, `get_recent_fraud_events`
 
-5. (Optional) Seed initial domain data after DB creation/migration.
+## Run
 
-Use a separate DB per MCP ($(System.Collections.Hashtable.Db)).
+``powershell
+dotnet run --project .\FraudSentinel.AI.MCP.Ott\FraudSentinel.AI.MCP.Ott.csproj
+``
+
+## DB notes
+
+- Uses a **separate SQLite DB**: $(System.Collections.Hashtable.Db)
+- Seeded on startup via EF Core HasData + EnsureCreatedAsync()
+- To switch to SQL Server / another provider, see the root [README.md](../README.md#-poc-databases-separate-per-mcp) and [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).
