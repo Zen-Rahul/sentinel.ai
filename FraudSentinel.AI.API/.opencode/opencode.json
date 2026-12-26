@@ -1,0 +1,15 @@
+﻿{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "fraud-sentinel": {
+        "type": "remote",
+        "url": "https://localhost:7281/mcp",
+        "oauth": false,
+        "headers": {
+          "X-API-Key": "{env:FRAUDSENTINEL_MCP_API_KEY}"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="FraudSentinel.AI.Core/FraudSentinel.AI.Core.csproj" />
+  <Project Path="FraudSentinel.AI.API/FraudSentinel.AI.API.csproj" />
+  <Project Path="FraudSentinel.AI.MCP.Ott/FraudSentinel.AI.MCP.Ott.csproj" />
+  <Project Path="FraudSentinel.AI.MCP.Commerce/FraudSentinel.AI.MCP.Commerce.csproj" />
+  <Project Path="FraudSentinel.AI.MCP.Banking/FraudSentinel.AI.MCP.Banking.csproj" />
+</Solution>

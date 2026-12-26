@@ -1,0 +1,35 @@
+﻿## Build
+[Bb]in/
+[Oo]bj/
+out/
+
+## VS / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Logs
+*.log
+
+## Dotnet
+TestResults/
+*.nupkg
+
+## Local DB / secrets
+*.db
+*.db-shm
+*.db-wal
+appsettings.*.local.json
+.env
+.env.*
+
+## Publish
+publish/

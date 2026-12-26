@@ -1,0 +1,45 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FraudSentinel.AI</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin: 2rem; line-height: 1.4; color: #1f2937; }
+    .card { max-width: 980px; padding: 1.25rem 1.5rem; border: 1px solid #d1d5db; border-radius: 10px; }
+    code, pre { background: #f3f4f6; padding: 0.15rem 0.35rem; border-radius: 4px; }
+    pre { padding: 1rem; overflow: auto; }
+    h1 { margin-top: 0; }
+    .muted { color: #4b5563; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>FraudSentinel.AI</h1>
+    <p class="muted">Rule-based, explainable fraud detection API for OTT, e-commerce orders, and bank transactions.</p>
+    <p>Use <strong>Swagger</strong> at <a href="/swagger">/swagger</a> to try the endpoints.</p>
+    <h3>Endpoints</h3>
+    <ul>
+      <li><code>POST /api/fraud/ott</code> - detect suspicious OTT/login/streaming activity</li>
+      <li><code>POST /api/fraud/orders</code> - detect unusual e-commerce/food-order activity</li>
+      <li><code>POST /api/fraud/bank-transactions</code> - detect unusual bank transactions</li>
+      <li><code>GET /api/fraud/health</code> - health check</li>
+    </ul>
+    <p>Protected endpoints require header <code>X-API-Key</code> (configured via <code>FraudSentinel:ApiKey</code>).</p>
+    <h3>Sample request (OTT)</h3>
+<pre>{
+  "userId": "u-1001",
+  "accountId": "acct-1001",
+  "country": "IN",
+  "previousCountry": "US",
+  "concurrentStreams": 5,
+  "maxAllowedStreams": 2,
+  "isNewDevice": true,
+  "failedLoginAttemptsLastHour": 6,
+  "distinctCountriesLast24Hours": 3,
+  "distinctIpsLast24Hours": 9,
+  "locationChangedRapidly": true
+}</pre>
+  </div>
+</body>
+</html>
